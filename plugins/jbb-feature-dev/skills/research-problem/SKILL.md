@@ -87,6 +87,9 @@ Check (against the table in `references/agent-guide.md`), Agent Type Verificatio
 Complexity Classification. Complexity sets how many reviewers run in Step 7, never whether
 Step 7 runs.
 
+If the user wants an artifact from the research (a reply, plan or query), it is drafted in
+Step 5 and its claims go in the run ledger, so the gates check what the reader will act on.
+
 - **Interactive**: output the full plan in your response, every section, not summarized and
   not written to a file. Then call `AskUserQuestion` ("Proceed with this plan" / "Request
   changes" / "Cancel") and wait. On "Request changes", revise and ask again.
@@ -104,7 +107,9 @@ the files in Step 1 does not replace this step.
 - Run batches in sequence, agents within a batch in parallel. Pass each batch's findings,
   terminology and file paths into the next as "Prior Findings".
 - You may combine closely related questions into one agent; say which and why.
-- Tell every agent to document by default, and to evaluate only when the user asked.
+- Tell every agent to document by default. A question asking how to do something, whether to,
+  or what it would take asks for evaluation: its agents evaluate feasibility and cost (what must
+  change, config or code, and who owns it).
 
 Then create one task per remaining step with `TaskCreate` (Steps 4-9, the Pre-Document Gate,
 Steps 10-13). Mark each `in_progress` when you start and `completed` only when its work
@@ -178,8 +183,8 @@ iterate until every material uncertainty and every candidate Open Question is re
 classified UNRESOLVABLE or SKIP with a qualifying reason. This is the last gate before the
 document: anything not worked here reaches the reader unexamined.
 
-1. Spawn the Grounding Agent with the synthesis (as revised in Step 7), Step 6's
-   `Needs Verification` flags, the Candidate Open Questions plus any gap a Step 7 reviewer
+1. Spawn the Grounding Agent with the synthesis (as revised in Step 7), the claim rows of the
+   run ledger, Step 6's `Needs Verification` flags, the Candidate Open Questions plus any gap a Step 7 reviewer
    asked to document, and from iteration 2 the verifier's gap list.
 2. Spawn the Verification Agent (model: haiku), told not to use tools, with the same inputs
    plus the grounding report. Record its tool-use count.
@@ -235,7 +240,8 @@ references and the document path.
 
 Append to the same document: update `last_updated`, `last_updated_by` and
 `last_updated_note`, add a `## Follow-up Research [timestamp]` section, and spawn sub-agents
-as needed. Continue until the user confirms the research is complete.
+as needed. A follow-up that adds or changes a claim adds a ledger row and runs Step 8 on it,
+with its own grounding iteration count, before it is reported. Continue until the user confirms the research is complete.
 
 ## Notes
 

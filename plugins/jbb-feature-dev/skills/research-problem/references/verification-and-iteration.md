@@ -30,6 +30,11 @@ Show this before synthesis:
 - When agents contradict each other, show both positions with their evidence. If one has the
   better source, say so; if neither does, list both under "Competing Findings". Never pick one
   silently.
+- Put every claim in the answer, summary, recommendations and any deliverable in the run ledger,
+  with the primary source read (path at revision, URL, message link), the passage quoted rather
+  than paraphrased, and who read it, or "inferred from [premise IDs]". Break an inferred claim into premises until each has a source:
+  in one run "the layout needs only config" was grounded on its routing premise while its other
+  premise, that the page needs no code, was never listed and was wrong.
 
 ## Evaluator Prompt (Step 6)
 

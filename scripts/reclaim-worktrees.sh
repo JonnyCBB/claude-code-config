@@ -1377,8 +1377,8 @@ done <"$TMP/repos"
 # ---------------------------------------------------------------------------
 #
 # The contract names Bazel, npm, yarn and pip, and says "tool-native commands where they exist".
-# Recursive force-delete is not an option: the security-block hook rejects it, correctly, and a
-# tool that knows its own cache layout is the safer instrument anyway.
+# Recursive force-delete is not an option: a tool that knows its own cache layout is the safer
+# instrument.
 #
 # Bazel is REPORTED, NOT CLEARED, and that is deliberate rather than an omission. `bazel clean`
 # needs a workspace to run in, so it cannot reach an output base whose workspace has been

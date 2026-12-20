@@ -42,9 +42,7 @@
       "Bash(gh pr *)",
       "Bash(gh issue *)",
       "Bash(gh repo view *)",
-      "Bash(gh api *)",
       "Bash(gh gist create *)",
-      "Bash(curl *)",
       "Bash(bazel query *)",
       "Bash(bazel info *)",
       "Bash(mkdir *)",
@@ -72,9 +70,27 @@
       "Bash(agent-deck *)",
       "Bash(crit *)"
     ],
-    "deny": [],
+    "deny": [
+      "Edit(~/.ssh/**)",
+      "Edit(//**/.env)",
+      "Edit(//**/.git/**)",
+      "Edit(//**/.netrc)",
+      "Edit(//**/.npmrc)",
+      "Edit(//**/.pypirc)",
+      "Edit(//**/id_rsa*)",
+      "Edit(//**/id_ed25519*)",
+      "Edit(//**/*.pem)",
+      "Edit(//**/*.key)"
+    ],
     "ask": [],
     "defaultMode": "auto"
+  },
+  "autoMode": {
+    "environment": [
+      "$defaults",
+      "Developer CLIs: bd (beads issue tracker), agent-deck and crit. These are developer tools the user runs routinely.",
+      "Local development: HTTP services on localhost and 127.0.0.1 are the user's own processes, started in this or a sibling session for testing. Requests to them are local development, not external traffic."
+    ]
   },
   "model": "opus",
   "hooks": {
@@ -130,15 +146,6 @@
       }
     ],
     "PreToolUse": [
-      {
-        "matcher": "Bash|Edit|Write|MultiEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 ~/.claude/hooks/security-block.py"
-          }
-        ]
-      },
       {
         "matcher": "Bash",
         "hooks": [

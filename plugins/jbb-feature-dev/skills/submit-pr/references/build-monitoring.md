@@ -31,7 +31,7 @@ Do not guess a bot login, trigger command, or universal clean-result phrase.
 3. Apply every valid, safe, in-scope review finding, including LOW, Minor, Enhancement, and documentation-only findings,
    or retain it as a required blocker. Priority is not permission to skip.
    Human findings remain visible and block readiness when unresolved.
-   Read the exact finding and current code. Make the narrow correction, run relevant checks, and inspect the diff.
+   Read the exact finding and current code. Make the narrow correction, run the repository's formatter and lint on the changed files plus the relevant tests, and inspect the diff.
    A focused review fix does not restart the full implementation, simplification, and independent-review chain.
    If a fix adds materially new scope, apply the full chain to that added scope.
    Reject only with evidence of an invalid premise or inapplicability; record the outcome in the existing task/review record.

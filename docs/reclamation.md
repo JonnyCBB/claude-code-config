@@ -62,7 +62,7 @@ Exit codes: **0** clean sweep, **1** swept but something could not be examined, 
 
 ## Caches
 
-Tool-native commands only: `npm cache clean --force`, `yarn cache clean`, `pip cache purge`, `uv cache prune`. A recursive force-delete is rejected by the `security-block` hook, correctly.
+Tool-native commands only: `npm cache clean --force`, `yarn cache clean`, `pip cache purge`, `uv cache prune`. Never a recursive force-delete of a cache directory.
 
 **Bazel is reported, not cleared.** `bazel clean` needs a workspace, so it cannot reach an output base whose workspace is gone, which is the stale case worth reclaiming; guessing at the layout with a recursive delete is forbidden. No bazel output base exists on this machine, so a bazel branch could not be tested.
 

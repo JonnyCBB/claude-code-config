@@ -7,7 +7,6 @@ A table of contents. Detail lives in `~/.claude/docs/`, loaded on demand. Apply 
 ### Formatting
 
 - Integer-only numbering for steps, phases and sections (1, 2, 3, never 5.5 or 2.1).
-- The `security-block` Write hook rejects any file path containing `credentials`, including memory files. Rename around it. Add a `MEMORY.md` pointer only after the paired file write succeeded.
 
 ### Comments: the default is NONE, and any survivor must pass the refutation test
 

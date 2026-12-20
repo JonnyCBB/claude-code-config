@@ -108,6 +108,11 @@ For a library, run a focused executable example or behavioral test with actual i
 For documentation, inspect the instructions and relevant existing checks; do not start an unrelated service.
 Keep dependencies local too. Never substitute production requests, copied secrets, or weakened authentication.
 Record precise setup, inputs, action, expected output, observed output, and explicit unverified criteria.
+Label `UNVERIFIED` every claim in the task record, a decision record or the PR body about behavior nobody ran,
+such as how another component reacts, read from code. Reviewers and closures rely on the label to tell tested costs from assumed ones.
+A change to an interface that another deployed artifact uses (a protocol, a CLI flag, an API, a config schema)
+is verified against the oldest counterpart version still deployed, not only new against new.
+If that version cannot be run, its behavior stays `UNVERIFIED`.
 Confirm a claimed environmental blocker from the actual error and configuration; ask for missing user action.
 A fix for a failed live scenario needs the same setup and action rechecked locally, not only a passing unit test.
 After later fixes, independently refresh affected review conclusions and verification scenarios, not the entire pass chain.
