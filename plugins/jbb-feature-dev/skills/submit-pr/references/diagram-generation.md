@@ -32,23 +32,23 @@ Also skip if the `--no-diagram` flag was specified by the user.
 
 ## Bash Metric Calculation Snippets
 
-Run these commands to calculate PR complexity metrics:
+Run these commands to calculate PR complexity metrics. `{{TARGET_BRANCH}}` is the target resolved in `SKILL.md`, Mode Detection:
 
 ```bash
 # Lines added and deleted
-ADDITIONS=$(git diff --numstat origin/{{TARGET_BRANCH:-master}}...HEAD | awk '{sum+=$1} END {print sum+0}')
-DELETIONS=$(git diff --numstat origin/{{TARGET_BRANCH:-master}}...HEAD | awk '{sum+=$2} END {print sum+0}')
+ADDITIONS=$(git diff --numstat origin/{{TARGET_BRANCH}}...HEAD | awk '{sum+=$1} END {print sum+0}')
+DELETIONS=$(git diff --numstat origin/{{TARGET_BRANCH}}...HEAD | awk '{sum+=$2} END {print sum+0}')
 TOTAL_LINES=$((ADDITIONS + DELETIONS))
 
 # Number of files changed
-CHANGED_FILES=$(git diff --name-only origin/{{TARGET_BRANCH:-master}}...HEAD | wc -l | tr -d ' ')
+CHANGED_FILES=$(git diff --name-only origin/{{TARGET_BRANCH}}...HEAD | wc -l | tr -d ' ')
 
 # New source files added (potential new components)
-NEW_MAIN_FILES=$(git diff --name-only --diff-filter=A origin/{{TARGET_BRANCH:-master}}...HEAD | grep -E 'src/main/.*\.(java|scala|py|ts|tsx|js|jsx)$' | wc -l | tr -d ' ')
+NEW_MAIN_FILES=$(git diff --name-only --diff-filter=A origin/{{TARGET_BRANCH}}...HEAD | grep -E 'src/main/.*\.(java|scala|py|ts|tsx|js|jsx)$' | wc -l | tr -d ' ')
 
 # Check exclusion criteria — count files that do NOT match exclusion patterns
-CHANGED_FILE_LIST=$(git diff --name-only origin/{{TARGET_BRANCH:-master}}...HEAD)
-EXCLUDED_PATTERNS="^\.(conf|yaml|yml|json|properties|xml|toml)$|/test/|/tests/|Test\.|Spec\.|\.md$|\.rst$|^docs/|^README|^pom\.xml$|^build\.sbt$|^package\.json$|^requirements\.txt$|^Cargo\.toml$"
+CHANGED_FILE_LIST=$(git diff --name-only origin/{{TARGET_BRANCH}}...HEAD)
+EXCLUDED_PATTERNS="\.(conf|yaml|yml|json|properties|xml|toml)$|/test/|/tests/|Test\.|Spec\.|\.md$|\.rst$|^docs/|^README|^pom\.xml$|^build\.sbt$|^package\.json$|^requirements\.txt$|^Cargo\.toml$"
 NON_EXCLUDED_FILES=$(echo "$CHANGED_FILE_LIST" | grep -vE "$EXCLUDED_PATTERNS" | wc -l | tr -d ' ')
 ```
 
