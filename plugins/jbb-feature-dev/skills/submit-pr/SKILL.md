@@ -99,7 +99,7 @@ Read references/jira-integration.md for ticket transitions.
 1. **Generate PR description** using discovered repository template or default format from
    references/pr-description-template.md — apply collapsible formatting per references/collapsible-format.md.
    Apply the content generation and prose quality rules from `references/pr-prose-rules.md` during generation.
-   Apply STE clear prose and, when available, `jiffy-toolkit:sound-like-me --register=github-pr-body`, with the fallback in `references/pr-prose-rules.md`.
+   Write normal technical English and, when available, apply `jiffy-toolkit:sound-like-me --register=github-pr-body`, with the fallback in `references/pr-prose-rules.md`.
    Audit reviewer access and evidence provenance before submitting. Preserve exact identifiers and verbatim transcripts.
    Remove routine CI noise, not behavioral unit-test evidence needed to explain the objective.
    Run the post-generation audit from `references/pr-prose-rules.md` while reading the final reviewer-visible diff
