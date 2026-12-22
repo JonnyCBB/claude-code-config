@@ -118,7 +118,7 @@ Flag any **gaps** — plan items without corresponding implementation.
 
 Independently check ALL recorded review and simplification candidates against the final diff and evidence,
 including applied, rejected, filtered, duplicate, skipped, and blocked outcomes, not only admitted findings.
-Check each outcome's reason: an evidence-backed invalid premise or inapplicability can justify rejection;
+Check each outcome's reason: an evidence-backed invalid premise or inapplicability, or a recorded adjudicator decision, can justify rejection;
 low priority alone cannot justify leaving a valid, safe, in-scope recommendation unapplied.
 Verify structural outcomes by source inspection as well as runtime outcomes by direct local checks.
 Keep unsafe fixes and unresolved design/scope decisions blocked, without weakening tests or contracts.

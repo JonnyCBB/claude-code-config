@@ -87,14 +87,15 @@ An empty scope or missing independent pass is blocked, not clean. If built-in `/
 After simplification, select review effort from the actual diff and risk using the canonical
 effort rule in [code-review section 3](../code-review/SKILL.md#3-review).
 Record the diff-based reason, requested effort, effective supported setting or limitation, and model separately.
-Do not invent an Agent-tool effort parameter, use prompt wording as a runtime setting, or replace specialists with one reviewer.
+Set effort through the Agent tool's `effort`, not through prompt wording. Do not replace specialists with one reviewer.
 Preserve security, repository-rules, holistic, language-style, and language-test coverage.
 For a local code review, supply the branch name, pinned base, and explicit output path in the brief;
 use `--non-interactive` only when no user can answer scope questions. Never switch branches or stash work to review it.
 
 Read every exact finding against current code. Apply every valid, safe, in-scope recommendation, including LOW,
 documentation, Minor, and Enhancement findings, or retain it as a required blocker. Priority is not permission to skip.
-Reject only with evidence that the premise is invalid or the recommendation does not apply to this change.
+Reject a correctness finding only with evidence that its premise is invalid or that it does not apply to this change.
+The adjudicator's choice settles a structure, reuse or readability finding.
 Keep unsafe fixes, scope expansion, and design or objective conflicts blocked for a decision; do not change criteria,
 weaken tests or contracts, or apply a harmful fix to satisfy a reviewer. Record each candidate's outcome and reason
 in the existing task/review record, including rejected, skipped, and blocked candidates and unresolved review concerns.
