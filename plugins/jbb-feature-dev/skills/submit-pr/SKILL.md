@@ -63,7 +63,7 @@ Read references/diagram-generation.md for complexity analysis.
    - Documentation changes
 
 4. **Analyze PR complexity** for diagram generation using thresholds from references/diagram-generation.md
-   - If thresholds met and `--no-diagram` not set: spawn visual-aid-recommender to generate architecture diagram
+   - If thresholds met and `--no-diagram` not set: spawn `jbb-feature-dev:visual-aid-recommender` to generate architecture diagram
 
 5. **Discover PR template** in repository by searching paths from references/pr-description-template.md
    (e.g., `.github/PULL_REQUEST_TEMPLATE.md`, `PULL_REQUEST_TEMPLATE.md`)
@@ -80,12 +80,8 @@ Read references/diagram-generation.md for complexity analysis.
 7. **Elicit the "why"** (interactive mode only, skip if `--non-interactive` or
    `--requirements` provides context):
    - If commit messages and available context don't clearly explain the motivation,
-     ask the user ONE question via AskUserQuestion:
-     "Would you like to add context about why this change was made? This helps
-     reviewers but is optional — I can derive what I can from the commits."
-   - Options: "Yes, let me explain" / "No, use what you have"
-   - If yes: ask "What's the motivation for this change?"
-   - If no: derive the "why" from commits, ticket, and diff without inventing reasons
+     ask once, via AskUserQuestion, what motivated it. Offer the reasons the context suggests and an
+     option to derive it from the commits.
    - **Never fabricate motivation.** If the real reason is unknown, write a factual
      description of what the change does. Never insert plausible-sounding reasons
      like "performance optimization" or "improved maintainability" unless the commit
@@ -99,7 +95,7 @@ Read references/jira-integration.md for ticket transitions.
 1. **Generate PR description** using discovered repository template or default format from
    references/pr-description-template.md — apply collapsible formatting per references/collapsible-format.md.
    Apply the content generation and prose quality rules from `references/pr-prose-rules.md` during generation.
-   Apply STE clear prose and, when available, `jiffy-toolkit:sound-like-me --register=github-pr-body`, with the fallback in `references/pr-prose-rules.md`.
+   Apply the sentence and word rules in `references/pr-prose-rules.md` and, when available, `jiffy-toolkit:sound-like-me --register=github-pr-body`, with the fallback in the same file.
    Audit reviewer access and evidence provenance before submitting. Preserve exact identifiers and verbatim transcripts.
    Remove routine CI noise, not behavioral unit-test evidence needed to explain the objective.
    Run the post-generation audit from `references/pr-prose-rules.md` while reading the final reviewer-visible diff
@@ -199,8 +195,6 @@ Display a summary including:
 - Slack notification sent (if `--notify` was set)
 
 ## Important Note about ~/.claude/thoughts directory
-
-**Important Note about `~/.claude/thoughts` directory**:
 
 - You MAY use information from the `~/.claude/thoughts` directory to provide additional context for the PR description
 - You MUST NOT commit or push any changes from the `~/.claude/thoughts` directory unless:

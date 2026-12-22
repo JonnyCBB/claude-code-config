@@ -37,7 +37,7 @@ restarting services or repeating requests. Keep both service calls and dependenc
 
 ### Verification Techniques
 
-- **gRPC requests**: `spgrpcurl` or `grpcurl` request/response pairs
+- **gRPC requests**: `grpcurl` request/response pairs
 - **REST requests**: `curl` request/response pairs
 - **Response field extraction**: Use `jq` or `grpcurl -format json` for targeted comparison (skip timestamps, request IDs, trace IDs)
 

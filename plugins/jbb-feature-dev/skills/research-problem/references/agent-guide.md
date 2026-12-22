@@ -73,7 +73,7 @@ connected tool can query the system, say so in the document.
 - Links with every finding (web researchers).
 - A Confidence Assessment: overall High/Medium/Low, high- and low-confidence areas with
   evidence, and inconclusive searches with their queries.
-- **Close what you can before reporting it as a gap.** Two habits to avoid:
+- **Close what you can before reporting it as a gap.** Three habits to avoid:
   - Writing "this could be confirmed by [instrument]" instead of using it. An agent ran
     `git log --follow` on a deleted file, reported the last commit, and stopped; one more flag
     (`--diff-filter=D`) would have named the deletion commit and answered the question.
@@ -93,10 +93,10 @@ A domain expert can be the primary researcher (Step 3), the verifier (Step 7), o
 | -------------------------------------- | ------------ |
 | ML training, model code, PyTorch       | jbb-feature-dev:ml-pipeline-reviewer |
 
-**Primary researcher**: use the expert instead of codebase-explorer when the question asks how
+**Primary researcher**: use the expert instead of `jbb-feature-dev:codebase-explorer` when the question asks how
 something works in the domain, not only where code lives. "Why does validation loss diverge
-after epoch 3?" goes to `ml-pipeline-reviewer`; "Where is the training loop?" goes to
-`codebase-explorer`.
+after epoch 3?" goes to `jbb-feature-dev:ml-pipeline-reviewer`; "Where is the training loop?" goes to
+`jbb-feature-dev:codebase-explorer`.
 
 **Verifier**: add the Domain Expert Verifier at Medium or Complex complexity when an expert
 matches the topic, especially when generalist agents produced the domain findings. Do not add

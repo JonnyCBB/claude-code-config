@@ -5,8 +5,7 @@ Apply `pr-prose-rules.md` to authored prose, not verbatim evidence.
 
 ## Template Discovery
 
-Use the `codebase-explorer` agent to find repository pull request templates.
-Search these paths in order:
+Look for a repository pull request template yourself, at these paths in order:
 
 1. `.github/pull_request_template.md`
 2. `.github/PULL_REQUEST_TEMPLATE.md`

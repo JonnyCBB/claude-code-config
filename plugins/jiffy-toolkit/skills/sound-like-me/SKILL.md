@@ -149,16 +149,6 @@ an earlier version of this section to a message that had already succeeded:
 - **An offer to do the work yourself.** Check 4 bars extra asks. An offer is the opposite of an ask:
   it removes work from the reader rather than adding it.
 
-**This section was checked rather than asserted, twice.** Four editors given the checks as they stood
-without any of the above, plus the "pretty good" message with no hint it had been praised, **all four
-said revise before sending** - proposing between them to cut the reader-owned step names, the two
-urgency statements, the offer to raise the pull requests, and the "done our homework" line. A second
-run then put three editors per arm on a **held-out** message quoted in neither arm's rule text: the
-old checks produced **9 proposed cuts to those same features and the revised checks produced 0**,
-while both arms flagged the objective-first defect 3 of 3, which is the control. Both runs, their
-tables, and what they do not show are in `references/objective-first-example.md`, along with the
-counted comparison, both messages verbatim, and the confound.
-
 **The failure mode of check 1, printed so it cannot be read past.** Seven review agents read the
 abstract version of this rule and none of them caught it. An eval did, on the first run.
 
@@ -408,7 +398,7 @@ When voice is appropriate, avoid uniform sentence structures, bloodless neutrali
 > **After:**
 > The new policy, announced without warning, affects thousands of workers. The changes, long overdue according to critics, will take effect immediately.
 
-Before returning the final rewrite, scan it for `—` and `–`. Any hit means the draft isn't done. One exception: a user-provided writing sample that uses em dashes overrides this rule (see Voice Calibration); match the sample's frequency instead of banning them.
+Before returning the final rewrite, scan it for `—` and `–`. Any hit means the draft isn't done. One exception: a user-provided writing sample that uses em dashes overrides this rule (see Persona and register); match the sample's frequency instead of banning them.
 
 ### 15. Overuse of Boldface
 
