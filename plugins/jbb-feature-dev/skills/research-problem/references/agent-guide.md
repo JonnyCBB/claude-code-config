@@ -73,7 +73,7 @@ connected tool can query the system, say so in the document.
 - Links with every finding (web researchers).
 - A Confidence Assessment: overall High/Medium/Low, high- and low-confidence areas with
   evidence, and inconclusive searches with their queries.
-- **Close what you can before reporting it as a gap.** Two habits to avoid:
+- **Close what you can before reporting it as a gap.** Three habits to avoid:
   - Writing "this could be confirmed by [instrument]" instead of using it. An agent ran
     `git log --follow` on a deleted file, reported the last commit, and stopped; one more flag
     (`--diff-filter=D`) would have named the deletion commit and answered the question.

@@ -51,8 +51,8 @@ that lives outside the dispatched prompt is one the reviewer never sees.
 > - Flag a known gap that is not documented as "Must Address".
 > - Flag a documented material gap that available evidence could close as "Must Address" too.
 >   A question that names its own instrument needs an attempt, or a verified reason it could
->   not be attempted. Use the qualifying reasons in `## What Legitimately Stays Open` of
->   `references/grounding-pass.md`.
+>   not be attempted. The qualifying reasons are:
+>   [WHAT_LEGITIMATELY_STAYS_OPEN - that section of `grounding-pass.md`, verbatim]
 >
 > Demanding that a gap be listed is only correct once it is established that the gap cannot be
 > closed. Open questions are healthy and there is no target of zero, but each needs a reason
