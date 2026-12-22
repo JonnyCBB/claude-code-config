@@ -151,11 +151,11 @@ Question: "How do we handle automerge for dependency bot PRs?"
 
 | Question | Agent | Type | Depends On |
 | -------- | ----- | ---- | ---------- |
-| Q1 Which dependency bots does this repo use? | codebase-explorer | Parallel | None |
-| Q2 How does automerge work for those bots? | web-search-researcher | Parallel | None |
-| Q3 What automerge config exists in this repo? | codebase-explorer | Sequential | Q1 |
-| Q4 What patterns do similar repos use? | codebase-explorer | Sequential | Q1, Q3 |
-| Q5 What do Renovate/Dependabot support? | web-search-researcher | Sequential | Q1 |
+| Q1 Which dependency bots does this repo use? | jbb-feature-dev:codebase-explorer | Parallel | None |
+| Q2 How does automerge work for those bots? | jbb-feature-dev:web-search-researcher | Parallel | None |
+| Q3 What automerge config exists in this repo? | jbb-feature-dev:codebase-explorer | Sequential | Q1 |
+| Q4 What patterns do similar repos use? | jbb-feature-dev:codebase-explorer | Sequential | Q1, Q3 |
+| Q5 What do Renovate/Dependabot support? | jbb-feature-dev:web-search-researcher | Sequential | Q1 |
 
 ```
 Batch 1: Q1, Q2      -> Q1 reveals "We use Renovate"

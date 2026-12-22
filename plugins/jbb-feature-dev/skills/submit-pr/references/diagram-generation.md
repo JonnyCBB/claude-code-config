@@ -90,7 +90,7 @@ Show this table to the user for visibility before spawning the agent:
 
 ## Visual-aid-recommender Agent Prompt Template
 
-When `GENERATE_DIAGRAM` is true, spawn the `visual-aid-recommender` agent using the Task tool with this prompt:
+When `GENERATE_DIAGRAM` is true, spawn the `jbb-feature-dev:visual-aid-recommender` agent with this prompt:
 
 ```
 Analyze this PR to generate 1-2 diagrams that help explain the code changes.

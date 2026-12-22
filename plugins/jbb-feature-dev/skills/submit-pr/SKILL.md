@@ -63,7 +63,7 @@ Read references/diagram-generation.md for complexity analysis.
    - Documentation changes
 
 4. **Analyze PR complexity** for diagram generation using thresholds from references/diagram-generation.md
-   - If thresholds met and `--no-diagram` not set: spawn visual-aid-recommender to generate architecture diagram
+   - If thresholds met and `--no-diagram` not set: spawn `jbb-feature-dev:visual-aid-recommender` to generate architecture diagram
 
 5. **Discover PR template** in repository by searching paths from references/pr-description-template.md
    (e.g., `.github/PULL_REQUEST_TEMPLATE.md`, `PULL_REQUEST_TEMPLATE.md`)
