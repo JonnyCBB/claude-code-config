@@ -80,12 +80,8 @@ Read references/diagram-generation.md for complexity analysis.
 7. **Elicit the "why"** (interactive mode only, skip if `--non-interactive` or
    `--requirements` provides context):
    - If commit messages and available context don't clearly explain the motivation,
-     ask the user ONE question via AskUserQuestion:
-     "Would you like to add context about why this change was made? This helps
-     reviewers but is optional — I can derive what I can from the commits."
-   - Options: "Yes, let me explain" / "No, use what you have"
-   - If yes: ask "What's the motivation for this change?"
-   - If no: derive the "why" from commits, ticket, and diff without inventing reasons
+     ask once, via AskUserQuestion, what motivated it. Offer the reasons the context suggests and an
+     option to derive it from the commits.
    - **Never fabricate motivation.** If the real reason is unknown, write a factual
      description of what the change does. Never insert plausible-sounding reasons
      like "performance optimization" or "improved maintainability" unless the commit
@@ -199,8 +195,6 @@ Display a summary including:
 - Slack notification sent (if `--notify` was set)
 
 ## Important Note about ~/.claude/thoughts directory
-
-**Important Note about `~/.claude/thoughts` directory**:
 
 - You MAY use information from the `~/.claude/thoughts` directory to provide additional context for the PR description
 - You MUST NOT commit or push any changes from the `~/.claude/thoughts` directory unless:
