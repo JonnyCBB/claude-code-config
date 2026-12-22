@@ -12,11 +12,13 @@ claude plugins add github.com/JonnyCBB/claude-code-config/plugins/jiffy-toolkit
 
 | Skill                        | Command                         | Description                                                                                                                                                                                |
 | ---------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| show-me                      | `/show-me [doc\|pr\|topic]`     | Build a visual-first explainer for any subject: each section opens with a figure, clip or clickable mockup and a one-line takeaway, with full plain-English prose below. Facts and visuals are checked by reviewers who did not build it. |
 | teach-me                     | `/teach-me [concept]`           | Generate interactive scrollytelling HTML pages that progressively explain any concept using GSAP animations and optional Manim for math. |
 | frontend-slides              | `/frontend-slides`              | Create animation-rich HTML presentations from scratch or by converting PowerPoint files.                                         |
 | context-and-skills-standards | `/context-and-skills-standards` | Reduce a skill package or a context file to its essence. Default verdict is DELETE; produces a deletion list, plus what belongs in a different file, with net line counts                  |
 | sound-like-me                | `/sound-like-me`                | Remove signs of AI-generated writing from text, optionally rewriting in a named voice. Detects 33 patterns. Per-register personas in `references/`, one per destination surface            |
 | editorial-standards          | `/editorial-standards`          | Editorial standards and technical writing best practices for document review                                                                                                               |
+| options-and-recommendation   | `/options-and-recommendation`   | For each open question: the options, pros and cons, a recommendation with its justification, and what would change it. Asks you what only you know, researches the rest read-only, then ends with one AskUserQuestion |
 | diagram-standards            | `/diagram-standards`            | Diagram standards including type selection, color palettes, WCAG 2.2 accessibility                                                                                                         |
 
 ## Notable skills

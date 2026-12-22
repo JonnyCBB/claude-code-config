@@ -68,7 +68,8 @@ connected tool can query the system, say so in the document.
 
 ## What every research prompt asks for
 
-- Document what exists; evaluate only when the user asked.
+- Document what exists. Evaluate when the user asked for it, including any question asking how
+  to do something, whether to, or what it would take.
 - Links with every finding (web researchers).
 - A Confidence Assessment: overall High/Medium/Low, high- and low-confidence areas with
   evidence, and inconclusive searches with their queries.
@@ -78,6 +79,11 @@ connected tool can query the system, say so in the document.
     (`--diff-filter=D`) would have named the deletion commit and answered the question.
   - Grounding an absence claim in an index, cache or capped listing. An empty result proves
     absence only within the query's coverage; state the query and scope.
+  - Citing a stale or secondhand source. Code claims cite current master and its revision (a
+    local checkout counts only at that revision); config claims say live or repo fallback. Open
+    every PR, thread or document named in collected evidence that bears on a claim: in one run
+    the asker's own PR appeared in a search result unopened, and the reply correcting a claim
+    was already in a collected thread.
 
 ## Domain Expert Table
 

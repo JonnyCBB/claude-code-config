@@ -75,6 +75,7 @@ Anything failing stays `deferred` with `agent-proposed` until Jonny confirms. **
 | 5 | **Skill names with their plugin prefix, and no stalling skills** | Bare `/submit-pr`, `/sound-like-me`, `/context-and-skills-standards` do not resolve, and the failure appears only after the worker exists. These stall an unattended worker until morning: `/crit-pr-review` and `/crit` (wait for a human to click "Finish Review"; use built-in `/code-review`), `/frontend-slides` and `/teach-me` (unconditional questions), and `/sound-like-me` without a register (pass e.g. `--register=github-pr-body`) |
 | 6 | **No merge** | Workers never merge their own work. Never pass `--auto-merge` to `/submit-pr` |
 | 7 | **Mandatory reading as an order** | "Read X and Y before you plan", never "you may find these useful". Workers skip optional reading |
+| 8 | **FINAL-STATE CHECK, for briefs that end in a PR** | After the last push, the worker re-reads the PR title and description against the final full diff, corrects any statement the push made false, and its DONE report states the check ran |
 
 The worker never reads this document, so anything it must do goes in the brief.
 

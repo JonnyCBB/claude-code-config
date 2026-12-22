@@ -1,12 +1,10 @@
 # Grounding Pass (Steps 8-9)
 
-The pass works two kinds of input, and missing the second is the common failure:
-
-- **Claims**: assertions in the synthesis, including unmarked ones, requested answers and
-  scoped factual descriptions. The heuristics and Step 6 flags add detection signals; they do
-  not limit which claims are eligible.
-- **Questions**: the `## Candidate Open Questions` from Step 5. They assert nothing, so they
-  match no heuristic, but each is a work item.
+The pass works two kinds of input: every claim row in the run ledger, and the Candidate Open
+Questions. A claim row is grounded only when an agent other than the one that reported it has
+read its primary source. A source only the main session can read (Slack, Google Docs) counts
+when the main session re-reads it and quotes the passage in the row. Nothing else checks a
+claim the synthesis never listed, so a missing row is the common failure.
 
 ## What Legitimately Stays Open
 
@@ -103,6 +101,9 @@ the items that match a detection signal.
 ## Step 6 Evaluator Flags
 [STEP_6_FLAGS - per-question "Needs Verification: YES/NO"]
 
+## Claim Ledger
+[CLAIM_LEDGER - every claim row: ID, claim, source read and reader, or premise IDs]
+
 ## Candidate Open Questions
 [CANDIDATE_OPEN_QUESTIONS - from the synthesis, plus any gap a Step 7 reviewer asked to
 document. Classify each. If this block is empty, say so in your report.]
@@ -126,7 +127,8 @@ Collect evidence by reading only. Do not send messages, mutate records, connect 
 change settings. Inspect a tool or command for side effects before running it; report any
 needed mutation separately instead of doing it.
 
-1. **Inventory** every supplied ID. Add items that match a detection signal.
+1. **Inventory** every supplied ID. Add items that match a detection signal. For each claim
+   row, read its primary source yourself; the reporter's summary is not evidence.
 2. **Classify** each item. For UNRESOLVABLE, name the reason from What Legitimately Stays Open;
    if you cannot name one, it is not UNRESOLVABLE, so attempt it.
 3. **Resolve** each RESOLVABLE item. For a question that names its instrument, use that
@@ -178,6 +180,9 @@ incomplete, choose ITERATE.
 ## Step 6 Evaluator Flags
 [STEP_6_FLAGS]
 
+## Claim Ledger
+[CLAIM_LEDGER]
+
 ## Candidate Open Questions
 [CANDIDATE_OPEN_QUESTIONS - every entry must appear in the report with a classification]
 
@@ -214,6 +219,7 @@ Check for four failures:
 ### Coverage Check
 - Step 6 flags addressed: YES/NO - [missed IDs]
 - Signal-matched claims addressed: YES/NO - [missed IDs]
+- Claim rows without a source read by an agent other than their reporter: [IDs]
 - Candidate Open Questions: [supplied IDs / classified IDs - missing, duplicate, substituted]
 - Requested answers, criteria, reviewer gaps, follow-ons: [IDs and gaps]
 

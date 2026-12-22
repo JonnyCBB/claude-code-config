@@ -110,6 +110,7 @@ Read references/jira-integration.md for ticket transitions.
 2. **Push branch** if needed:
    - Interactive mode: ask user before pushing
    - Non-interactive mode: auto-push without prompting
+   - Before every push, including each fix pushed during monitoring, run the repository's formatter and lint on the changed files, in any language. Take the command from the CI config or the failing check, and format only the files you changed.
 
 3. **Create or update PR** via `gh pr create` / `gh pr edit`:
    - For a single PR, pass the resolved target explicitly with `--base` on creation; do not rely on CLI defaults.
