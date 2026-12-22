@@ -55,8 +55,8 @@ Everything above is per-worktree, so it recurs. The full checklist for launching
    `worktree_branch` and `worktree_path` as returned, never what you asked for.
 3. **Unset the upstream** on the new worktree's branch. Every one comes up tracking `origin/master`,
    so a bare `git push` pushes feature commits straight to master.
-4. **Pass the full model id, never the `opus` alias** — e.g. `--model 'claude-opus-5-5[1m]'`. Verify
-   it in the launch JSON afterwards.
+4. **Pass the model alias, never a versioned id**: `--model opus`. The alias follows new releases; a
+   versioned id stays on the old model. Verify it in the launch JSON afterwards.
 5. **Check `parent_id` in the launch JSON.** If it is not the conductor's session id, completion
    events never route home.
 6. **Use `--message-file`** rather than piping a long spec through a shell.

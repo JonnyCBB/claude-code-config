@@ -1,7 +1,7 @@
 {
   "name": "jiffy-toolkit",
-  "description": "Creative and standards tools: /show-me for visual-first explainers with checked figures, clips and mockups, /teach-me for interactive scrollytelling explanations, /frontend-slides for HTML presentations, /explain for self-contained HTML explainers of research documents and pull requests, /sound-like-me for removing AI writing patterns and writing in a named voice, /reflect for extracting session learnings to persistent storage, /optimize-for-opus-5-5 for Opus 5.5 prompt migration, /options-and-recommendation for options, pros and cons and a reasoned recommendation on open questions, plus editorial, diagram, and skills-authoring standards with companion review agents.",
-  "version": "0.22.0",
+  "description": "Creative and standards tools: /show-me for visual-first explainers with checked figures, clips and mockups, /teach-me for interactive scrollytelling explanations, /frontend-slides for HTML presentations, /explain for self-contained HTML explainers of research documents and pull requests, /sound-like-me for removing AI writing patterns and writing in a named voice, /reflect for extracting session learnings to persistent storage, /optimize-for-opus-5-6 for Opus 5.6 prompt migration, /options-and-recommendation for options, pros and cons and a reasoned recommendation on open questions, plus editorial, diagram, and skills-authoring standards with companion review agents.",
+  "version": "0.23.0",
   "author": {
     "name": "JonnyCBB",
     "email": "jonnybrooks04@gmail.com"
