@@ -62,9 +62,9 @@ Anything failing stays `deferred` with `agent-proposed` until Jonny confirms. **
 
 | Model (row 1) | Use it for |
 | --- | --- |
-| **Sonnet 5.5** (`claude-sonnet-5-5`), medium effort | The plan already exists and the task is mostly applying code: a scouted port, a scripted change, a reviewed diff |
-| **Opus 5.5** | Planning-heavy work: design judgement, novel debugging, conflict resolution across a drifted codebase. The default for remote sessions, which cannot be course-corrected |
-| **Fable 5.2** | Visual and design work |
+| **Sonnet** (`sonnet`), medium effort | The plan already exists and the task is mostly applying code: a scouted port, a scripted change, a reviewed diff |
+| **Opus** (`opus`) | Planning-heavy work: design judgement, novel debugging, conflict resolution across a drifted codebase. The default for remote sessions, which cannot be course-corrected |
+| **Fable** (`fable`) | Visual and design work |
 
 | # | Item | Rule |
 | --- | --- | --- |
