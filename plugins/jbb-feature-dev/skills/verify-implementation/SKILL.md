@@ -148,9 +148,7 @@ For scope items:
 
 ## Step 5: Domain Detection
 
-Follow the detection procedure in `${CLAUDE_PLUGIN_ROOT}/skills/shared-references/domain-agent-registry.md` — check changed file names/paths against file triggers first, then check content for strong and corroborating signals.
-
-For v1, the following domains produce verification examples:
+Classify the change from the changed files. These domains produce verification examples:
 
 - **Backend API** — gRPC/REST services with request/response verification
 - **Infrastructure/Skills** — file existence, content matching, command output verification
@@ -252,7 +250,7 @@ After later fixes, independently refresh affected candidate conclusions and scen
 do not rerun the entire implementation/review chain. Reuse unaffected evidence with its original provenance.
 
 A wrapper script is optional. Create one outside the repository only when existing commands
-cannot express the required sequence clearly. Do not use `references/script-template.sh`.
+cannot express the required sequence clearly.
 If needed, record its path and full reproduction commands. It must retain actual command
 output and exit status, compare results with explicit expectations, list failed and blocked
 checks, and return nonzero for any required failed, blocked, or missing check.

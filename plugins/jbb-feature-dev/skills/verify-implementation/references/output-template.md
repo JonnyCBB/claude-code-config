@@ -264,7 +264,7 @@ To reproduce this verification:
 ### Prerequisites
 
 - [Language/runtime version — e.g., "Java 25 via SDKMAN (`sdk env`)"]
-- [Required tools — e.g., "`spgrpcurl` installed", "`grpcurl` installed"]
+- [Required tools — e.g., "`grpcurl` installed"]
 - [Documented local authentication and fake/emulator setup, without copying secrets or weakening auth]
 - [Local environment variables and dependency targets]
 - [Working directories, recorded commits, and relevant working-tree inputs]
